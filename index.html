@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="GEMSNav uses geometric exploration memory to screen revisit-prone directions before semantic reasoning in RGB-only mapless zero-shot object navigation. AAAI 2027.">
-  <meta name="theme-color" content="#f5f7f2">
+  <meta name="theme-color" content="#ffffff">
   <meta name="citation_title" content="GEMSNav: Geometric Exploration Memory for Spatial Screening in Mapless Zero-Shot Object Navigation">
   <meta name="citation_author" content="Zile Zhang">
   <meta name="citation_author" content="Litao Zhu">
@@ -18,238 +18,162 @@
   <meta property="og:title" content="GEMSNav · AAAI 2027">
   <meta property="og:description" content="Geometric Exploration Memory for Spatial Screening in Mapless Zero-Shot Object Navigation.">
   <meta property="og:url" content="https://gemsnav.github.io/">
-  <meta property="og:image" content="https://gemsnav.github.io/assets/media/bed.webp">
+  <meta property="og:image" content="https://gemsnav.github.io/assets/media/bed-preview.webp">
   <link rel="canonical" href="https://gemsnav.github.io/">
-  <link rel="icon" type="image/png" href="assets/mark.png">
-  <link rel="stylesheet" href="assets/site.css">
-  <script src="assets/site.js" defer></script>
+  <link rel="icon" type="image/png" href="assets/mark.png?v=2">
+  <link rel="stylesheet" href="assets/site.css?v=2">
+  <script src="assets/site.js?v=2" defer></script>
   <title>GEMSNav · AAAI 2027</title>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="shell header-inner">
-      <a class="wordmark" href="#top" aria-label="GEMSNav home">
-        <img src="assets/mark.png" width="32" height="32" alt="">
-        GEMSNav
-      </a>
-      <nav class="nav" aria-label="Main navigation">
-        <a href="#method">Method</a>
-        <a href="#results">Results</a>
-        <a href="#demos">Demos</a>
-        <a class="nav-download" href="#downloads">Downloads <span aria-hidden="true">↘</span></a>
+
+  <header class="paper-header">
+    <div class="shell">
+      <h1><strong>GEMSNav:</strong> Geometric Exploration Memory for Spatial Screening in Mapless <span class="nowrap">Zero-Shot</span> <span class="nowrap">Object Navigation</span></h1>
+      <p class="venue">AAAI 2027</p>
+      <ul class="authors" aria-label="Authors">
+        <li>Zile Zhang</li>
+        <li>Litao Zhu<sup><a href="#correspondence" aria-label="Corresponding author">*</a></sup></li>
+        <li>Guo Xu</li>
+        <li>Xuan Zhao</li>
+        <li>Dingxin Qian</li>
+      </ul>
+      <p class="affiliation">Nanjing University of Finance and Economics</p>
+      <p class="correspondence" id="correspondence">* Correspondence <a href="mailto:zhulitao@nufe.edu.cn">zhulitao@nufe.edu.cn</a></p>
+      <nav class="paper-links" aria-label="Paper resources">
+        <a class="action action-primary" href="Paper/AAAI2027_CRC_GEMSNav.pdf" target="_blank" rel="noopener">Paper <span aria-hidden="true">↗</span></a>
+        <a class="action" href="Paper/AAAI2027_SUP_GEMSNav.pdf" target="_blank" rel="noopener">Supplement <span aria-hidden="true">↗</span></a>
+        <a class="action" href="#demos">Videos <span aria-hidden="true">↓</span></a>
+        <a class="action" href="#code">Code <span class="action-label">Coming soon</span></a>
       </nav>
     </div>
   </header>
 
-  <main id="main">
-    <section class="hero" aria-labelledby="paper-title">
-      <div class="shell">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="venue">AAAI 2027</p>
-            <h1 id="paper-title"><span class="project-name">GEMSNav<span class="visually-hidden">:</span></span>
-              <span class="paper-title">Geometric Exploration Memory for Spatial Screening in Mapless <span class="nowrap">Zero-Shot</span> Object Navigation</span>
-            </h1>
-            <p class="authors">Zile Zhang, <span class="author"><a href="mailto:zhulitao@nufe.edu.cn">Litao Zhu<sup aria-label="Corresponding author">*</sup></a>,</span> Guo Xu, Xuan Zhao, Dingxin Qian</p>
-            <p class="affiliation">Nanjing University of Finance and Economics</p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="Paper/AAAI2027_CRC_GEMSNav.pdf" target="_blank" rel="noopener">Read the paper <span aria-hidden="true">↗</span></a>
-              <a class="button button-secondary" href="#demos"><span class="play-marker" aria-hidden="true"></span> Watch demos</a>
-              <a class="code-link" href="#code">Code <span>Coming soon</span></a>
-            </div>
-          </div>
-
-          <figure class="hero-figure">
-            <a class="hero-preview" href="Video/5c11_success.mp4" data-preview="video" data-title="Find the bed · 5c11" aria-label="Play the bed navigation demo">
-              <img class="hero-image" src="assets/media/bed.webp" width="640" height="325" alt="" fetchpriority="high">
-              <span class="view-label">First-person view</span>
-              <span class="route-inset" aria-hidden="true">
-                <img src="assets/media/bed-route.webp" width="420" height="214" alt="">
-                <span>Executed path</span>
-              </span>
-              <span class="play-circle" aria-hidden="true"><span class="play-marker"></span></span>
-            </a>
-            <figcaption class="hero-caption"><span><span class="success-dot" aria-hidden="true"></span> Successful navigation</span><span>Target <strong>Bed</strong> <span class="caption-divider">/</span> <span class="mono">5c11</span></span></figcaption>
-          </figure>
-        </div>
-
-        <dl class="hero-metrics" aria-label="HM3D ObjectNav evaluation">
-          <div><dt>Success rate</dt><dd>52.0<span>%</span></dd></div>
-          <div><dt>Success weighted by path length</dt><dd>30.9<span>%</span></dd></div>
-          <div><dt>HM3D validation episodes</dt><dd>200</dd></div>
-        </dl>
-      </div>
-    </section>
-
-    <section id="abstract" class="section overview" aria-labelledby="abstract-heading">
-      <div class="shell overview-grid">
-        <div>
-          <p class="eyebrow">Abstract</p>
-          <h2 id="abstract-heading">Geometry before<br class="desktop-break"> reasoning</h2>
-        </div>
-        <div class="lead abstract-copy">
-          <p>Zero-shot object navigation asks an agent to find a target in an unfamiliar environment. Language-based navigation memories can describe what the agent has seen, but they offer limited evidence about how those views relate in space.</p>
-          <p>GEMSNav estimates relative geometry from a short window of RGB observations. It screens directions that are especially likely to lead back to explored areas, then uses language models to reason over the remaining candidates. The agent operates without depth input, external localization, or a persistent map.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="method" class="section section-tinted" aria-labelledby="method-heading">
-      <div class="shell">
-        <div class="section-heading">
-          <p class="eyebrow">Method</p>
-          <h2 id="method-heading">From RGB views to navigation decisions</h2>
-        </div>
-        <figure class="figure-card architecture-card">
-          <a class="figure-preview" href="assets/figures/architecture.webp" data-preview="image" data-title="Figure 2 · GEMSNav architecture" aria-label="Enlarge Figure 2, GEMSNav architecture">
-            <img src="assets/figures/architecture.webp" width="1647" height="589" loading="lazy" alt="Six RGB views and an object goal feed geometric memory and visual candidate parsing. Screening passes retained directions to the hierarchical decision module.">
-            <span class="figure-expand" aria-hidden="true">↗</span>
-          </a>
-          <figcaption><strong>Figure 2.</strong> The GEMSNav pipeline uses recent exploration geometry and current visual evidence to choose a direction and generate a pixel-level goal.</figcaption>
+  <main class="shell" id="main">
+    <div class="section overview">
+      <section class="preview" aria-labelledby="preview-heading">
+        <h2 id="preview-heading">Navigation preview</h2>
+        <figure>
+          <video class="clip" controls playsinline preload="metadata" width="640" height="324" poster="assets/media/bed-preview.webp" aria-label="First-person clip of the agent approaching a bed">
+            <source src="assets/media/bed-preview.mp4" type="video/mp4">
+            <a href="assets/media/bed-preview.mp4">Open the first-person clip</a>
+          </video>
+          <figcaption>The agent approaches a bed in episode 5c11. <a href="#demo-bed">Watch the full episode ↓</a></figcaption>
         </figure>
-        <div class="method-steps">
-          <article>
-            <h3>Geometric Exploration Memory</h3>
-            <p>A frozen VGGT estimates relative camera positions and viewing directions from a bounded window of recent RGB observations.</p>
-          </article>
-          <article>
-            <h3>Spatial Screening</h3>
-            <p>Visual parsing identifies target evidence and traversable views. Directions with clear target evidence are preserved, while other candidates with distinctly high revisit risk are screened out.</p>
-          </article>
-          <article>
-            <h3>Hierarchical Decision</h3>
-            <p>A multimodal model interprets the retained views. A language model compares their relevance to the goal and selects the direction for low-level execution.</p>
-          </article>
-        </div>
-        <div class="figure-grid">
-          <figure class="figure-card">
-            <a class="figure-preview" href="assets/figures/navigation-example.webp" data-preview="image" data-title="Figure 1 · Navigation example" aria-label="Enlarge Figure 1, navigation example">
-              <img src="assets/figures/navigation-example.webp" width="769" height="405" loading="lazy" alt="A conventional LLM-based mapless method revisits a sofa while searching for a bed. GEMSNav screens that direction and follows a corridor to the bed.">
-              <span class="figure-expand" aria-hidden="true">↗</span>
-            </a>
-            <figcaption><strong>Figure 1.</strong> Screening revisit-prone directions lets the agent explore the corridor leading to the bed.</figcaption>
-          </figure>
-          <figure class="figure-card">
-            <a class="figure-preview" href="assets/figures/memory-screening.webp" data-preview="image" data-title="Figure 3 · Memory and screening" aria-label="Enlarge Figure 3, memory and screening">
-              <img src="assets/figures/memory-screening.webp" width="1596" height="922" loading="lazy" alt="The geometry estimator builds a bounded waypoint memory. Across four steps, selected and screened-out views are shown from the current panorama.">
-              <span class="figure-expand" aria-hidden="true">↗</span>
-            </a>
-            <figcaption><strong>Figure 3.</strong> Relative waypoint geometry guides candidate screening as the agent moves through the scene.</figcaption>
-          </figure>
-        </div>
+      </section>
+      <section id="abstract" aria-labelledby="abstract-heading">
+        <h2 id="abstract-heading">Abstract</h2>
+        <p>Zero-shot object navigation asks an agent to find a target in an unfamiliar environment. Text summaries capture what the agent has seen, but provide limited evidence of how those views relate in space.</p>
+        <p>GEMSNav estimates relative camera geometry from recent RGB observations. It screens directions that are especially likely to lead back to explored areas, then applies language-based reasoning to the remaining candidates. The agent uses RGB observations without depth sensing, external localization, or a persistent map.</p>
+      </section>
+    </div>
+
+    <section class="section" id="method" aria-labelledby="method-heading">
+      <h2 id="method-heading">Method</h2>
+      <p class="section-intro">Geometric Exploration Memory estimates local waypoint geometry from recent RGB views. Spatial Screening uses that geometry to filter revisit-prone directions while preserving views with target evidence. A hierarchical decision module compares the retained views and generates a pixel goal.</p>
+      <figure class="research-figure architecture">
+        <a href="assets/figures/architecture.webp" aria-label="View Figure 2, GEMSNav architecture, at full size">
+          <img src="assets/figures/architecture.webp" width="1647" height="589" loading="lazy" decoding="async" alt="Six RGB views and an object goal feed geometric memory and visual candidate parsing. Screening passes retained directions to the hierarchical decision module.">
+        </a>
+        <figcaption><strong>Figure 2.</strong> The GEMSNav navigation pipeline.</figcaption>
+      </figure>
+      <div class="figure-pair">
+        <figure class="research-figure">
+          <a href="assets/figures/navigation-example.webp" aria-label="View Figure 1, the navigation example, at full size">
+            <img src="assets/figures/navigation-example.webp" width="769" height="405" loading="lazy" decoding="async" alt="A conventional LLM-based mapless method revisits a sofa while searching for a bed. GEMSNav screens that direction and follows a corridor to the bed.">
+          </a>
+          <figcaption><strong>Figure 1.</strong> The agent screens a previously explored direction and takes the corridor to the bed.</figcaption>
+        </figure>
+        <figure class="research-figure">
+          <a href="assets/figures/memory-screening.webp" aria-label="View Figure 3, memory and screening, at full size">
+            <img src="assets/figures/memory-screening.webp" width="1596" height="922" loading="lazy" decoding="async" alt="The geometry estimator builds a bounded waypoint memory. Across four steps, selected and screened-out views are shown from the current panorama.">
+          </a>
+          <figcaption><strong>Figure 3.</strong> The memory and candidate screening update as the agent moves.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section id="results" class="section" aria-labelledby="results-heading">
-      <div class="shell">
-        <div class="section-heading">
-          <p class="eyebrow">Results</p>
-          <h2 id="results-heading">HM3D ObjectNav</h2>
-          <p class="lead">Across the same 200 validation episodes, GEMSNav improves success rate by <strong>8.5 percentage points</strong> and SPL by <strong>7.2 percentage points</strong> over PanoNav.</p>
-        </div>
-        <div class="results-grid">
-          <div class="table-card">
-            <table>
-              <caption>RGB-only mapless methods <span>Table 1</span></caption>
-              <thead><tr><th scope="col">Method</th><th scope="col"><abbr title="Success rate">SR</abbr> (%)</th><th scope="col"><abbr title="Success weighted by path length">SPL</abbr> (%)</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">PixNav</th><td>38.0</td><td>21.1</td></tr>
-                <tr><th scope="row">PanoNav</th><td>43.5</td><td>23.7</td></tr>
-                <tr class="our-result"><th scope="row">GEMSNav</th><td>52.0</td><td>30.9</td></tr>
-              </tbody>
-            </table>
+    <section class="section" id="results" aria-labelledby="results-heading">
+      <h2 id="results-heading">Results</h2>
+      <p class="section-intro">On the same 200 HM3D ObjectNav validation episodes, GEMSNav improves success rate by <strong>8.5 percentage points</strong> and success weighted by path length by <strong>7.2 points</strong> over PanoNav.</p>
+      <div class="results-grid">
+        <table>
+          <caption>RGB-only mapless methods on HM3D</caption>
+          <thead>
+            <tr><th scope="col">Method</th><th scope="col"><abbr title="Success rate">SR</abbr> (%)</th><th scope="col"><abbr title="Success weighted by path length">SPL</abbr> (%)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">PixNav</th><td>38.0</td><td>21.1</td></tr>
+            <tr><th scope="row">PanoNav</th><td>43.5</td><td>23.7</td></tr>
+            <tr class="ours"><th scope="row">GEMSNav</th><td>52.0</td><td>30.9</td></tr>
+          </tbody>
+        </table>
+        <figure class="research-figure">
+          <a href="assets/figures/trajectories.webp" aria-label="View Figure 4, the trajectory comparison, at full size">
+            <img src="assets/figures/trajectories.webp" width="742" height="388" loading="lazy" decoding="async" alt="In three examples, the full GEMSNav model reaches the goal. The variant without geometric memory or spatial screening revisits areas and fails.">
+          </a>
+          <figcaption><strong>Figure 4.</strong> Full GEMSNav (a) and the variant without memory and screening (b).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="demos" aria-labelledby="demos-heading">
+      <h2 id="demos-heading">Navigation videos</h2>
+      <p class="section-intro">The full recordings show the agent’s first-person view, candidate directions, and geometric memory. The top-down panels visualize the executed paths.</p>
+      <div class="video-grid">
+        <article class="episode" id="demo-bed">
+          <h3 id="bed-heading">Finding a bed</h3>
+          <video controls playsinline loading="lazy" preload="metadata" width="1280" height="1152" poster="assets/media/bed.webp?v=2" aria-labelledby="bed-heading">
+            <source src="Video/5c11_success.mp4" type="video/mp4">
+            <a href="Video/5c11_success.mp4">Open the bed episode</a>
+          </video>
+          <div class="video-meta">
+            <span>5c11 · 0:28</span>
+            <a href="Video/5c11_success.mp4" download="GEMSNav-Bed-5c11.mp4" aria-label="Download the bed episode as MP4">MP4 ↓</a>
           </div>
-          <figure class="figure-card trajectory-card">
-            <a class="figure-preview" href="assets/figures/trajectories.webp" data-preview="image" data-title="Figure 4 · Trajectory comparison" aria-label="Enlarge Figure 4, trajectory comparison">
-              <img src="assets/figures/trajectories.webp" width="742" height="388" loading="lazy" alt="In three examples, the full GEMSNav model reaches the goal. The variant without geometric memory or spatial screening revisits areas and fails.">
-              <span class="figure-expand" aria-hidden="true">↗</span>
-            </a>
-            <figcaption><strong>Figure 4.</strong> Full GEMSNav (a) and its ablation without memory and screening (b).</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <section id="demos" class="section demos" aria-labelledby="demos-heading">
-      <div class="shell">
-        <div class="section-heading demo-heading">
-          <div>
-            <p class="eyebrow">Videos</p>
-            <h2 id="demos-heading">Navigation demos</h2>
-            <p class="lead">Three successful HM3D episodes show the agent’s first-person view, candidate directions, and geometric memory. The top-down view visualizes its path for the viewer.</p>
+        </article>
+        <article class="episode">
+          <h3 id="sofa-heading">Finding a sofa</h3>
+          <video controls playsinline loading="lazy" preload="metadata" width="1280" height="1152" poster="assets/media/sofa.webp?v=2" aria-labelledby="sofa-heading">
+            <source src="Video/4o56_success.mp4" type="video/mp4">
+            <a href="Video/4o56_success.mp4">Open the sofa episode</a>
+          </video>
+          <div class="video-meta">
+            <span>4o56 · 0:54</span>
+            <a href="Video/4o56_success.mp4" download="GEMSNav-Sofa-4o56.mp4" aria-label="Download the sofa episode as MP4">MP4 ↓</a>
           </div>
-          <a class="button button-dark" href="assets/media/GEMSNav-Demos.zip" download>Download all videos <span aria-hidden="true">↓</span></a>
-        </div>
-        <div class="demo-grid">
-          <article class="demo-card">
-            <a class="demo-preview" href="Video/5c11_success.mp4" data-preview="video" data-title="Find the bed · 5c11" aria-label="Play Find the bed">
-              <img src="assets/media/bed.webp" width="640" height="325" loading="lazy" alt="">
-              <span class="play-circle" aria-hidden="true"><span class="play-marker"></span></span>
-            </a>
-            <div class="demo-info">
-              <div><h3>Find the bed</h3><p class="mono">5c11 <span aria-hidden="true">·</span> 0:28</p></div>
-              <a class="download-icon" href="Video/5c11_success.mp4" download="GEMSNav-Bed-5c11.mp4" aria-label="Download Find the bed as MP4">↓</a>
-            </div>
-          </article>
-          <article class="demo-card">
-            <a class="demo-preview" href="Video/4o56_success.mp4" data-preview="video" data-title="Find the sofa · 4o56" aria-label="Play Find the sofa">
-              <img src="assets/media/sofa.webp" width="640" height="331" loading="lazy" alt="">
-              <span class="play-circle" aria-hidden="true"><span class="play-marker"></span></span>
-            </a>
-            <div class="demo-info">
-              <div><h3>Find the sofa</h3><p class="mono">4o56 <span aria-hidden="true">·</span> 0:54</p></div>
-              <a class="download-icon" href="Video/4o56_success.mp4" download="GEMSNav-Sofa-4o56.mp4" aria-label="Download Find the sofa as MP4">↓</a>
-            </div>
-          </article>
-          <article class="demo-card">
-            <a class="demo-preview" href="Video/bx40_success.mp4" data-preview="video" data-title="Find the toilet · bx40" aria-label="Play Find the toilet">
-              <img src="assets/media/toilet.webp" width="640" height="331" loading="lazy" alt="">
-              <span class="play-circle" aria-hidden="true"><span class="play-marker"></span></span>
-            </a>
-            <div class="demo-info">
-              <div><h3>Find the toilet</h3><p class="mono">bx40 <span aria-hidden="true">·</span> 0:51</p></div>
-              <a class="download-icon" href="Video/bx40_success.mp4" download="GEMSNav-Toilet-bx40.mp4" aria-label="Download Find the toilet as MP4">↓</a>
-            </div>
-          </article>
-        </div>
+        </article>
+        <article class="episode">
+          <h3 id="toilet-heading">Finding a toilet</h3>
+          <video controls playsinline loading="lazy" preload="metadata" width="1280" height="1152" poster="assets/media/toilet.webp?v=2" aria-labelledby="toilet-heading">
+            <source src="Video/bx40_success.mp4" type="video/mp4">
+            <a href="Video/bx40_success.mp4">Open the toilet episode</a>
+          </video>
+          <div class="video-meta">
+            <span>bx40 · 0:51</span>
+            <a href="Video/bx40_success.mp4" download="GEMSNav-Toilet-bx40.mp4" aria-label="Download the toilet episode as MP4">MP4 ↓</a>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section id="downloads" class="section" aria-labelledby="downloads-heading">
-      <div class="shell downloads-grid">
-        <div>
-          <p class="eyebrow">Resources</p>
-          <h2 id="downloads-heading">Downloads</h2>
-        </div>
+    <section class="section" id="downloads" aria-labelledby="downloads-heading">
+      <h2 id="downloads-heading">Downloads and citation</h2>
+      <div class="resource-grid">
         <ul class="resource-list">
-          <li>
-            <a href="Paper/AAAI2027_CRC_GEMSNav.pdf" download="GEMSNav-AAAI2027.pdf">
-              <span><strong>Paper</strong><span>AAAI 2027 camera-ready manuscript</span></span>
-              <span class="file-type">PDF <span aria-hidden="true">↓</span></span>
-            </a>
-          </li>
-          <li>
-            <a href="Paper/AAAI2027_SUP_GEMSNav.pdf" download="GEMSNav-Supplement.pdf">
-              <span><strong>Supplementary material</strong><span>Method details, evaluation protocol, and additional experiments</span></span>
-              <span class="file-type">PDF <span aria-hidden="true">↓</span></span>
-            </a>
-          </li>
-          <li>
-            <a href="assets/media/GEMSNav-Demos.zip" download>
-              <span><strong>Demo videos</strong><span>All three MP4 recordings</span></span>
-              <span class="file-type">ZIP <span aria-hidden="true">↓</span></span>
-            </a>
-          </li>
-          <li id="code" class="resource-code">
-            <span><strong>Source code</strong><span>Repository and code archive</span></span>
-            <span class="release-status">Coming soon</span>
+          <li><a href="Paper/AAAI2027_CRC_GEMSNav.pdf" download="GEMSNav-AAAI2027.pdf">Paper <span class="file-type">PDF ↓</span></a></li>
+          <li><a href="Paper/AAAI2027_SUP_GEMSNav.pdf" download="GEMSNav-Supplement.pdf">Supplementary material <span class="file-type">PDF ↓</span></a></li>
+          <li><a href="assets/media/GEMSNav-Demos.zip" download>Three original demo videos <span class="file-type">ZIP ↓</span></a></li>
+          <li id="code" class="code-status">
+            <span><strong>Source code</strong><small>Repository and code download</small></span>
+            <span class="file-type">Coming soon</span>
           </li>
         </ul>
         <div class="citation">
-          <div class="citation-bar">
+          <div class="citation-header">
             <h3>BibTeX</h3>
-            <button id="copy-citation" type="button" class="copy-button" hidden>Copy BibTeX</button>
+            <button id="copy-citation" type="button" hidden>Copy BibTeX</button>
           </div>
           <pre><code id="bibtex">@inproceedings{zhang2027gemsnav,
   title     = {{GEMSNav}: Geometric Exploration Memory for Spatial Screening in Mapless Zero-Shot Object Navigation},
@@ -264,21 +188,9 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <p><strong>GEMSNav</strong> <span>· AAAI 2027</span></p>
-      <p><a href="mailto:1120251374@stu.nufe.edu.cn">Contact</a><a href="#top">Back to top ↑</a></p>
-    </div>
+  <footer class="shell site-footer">
+    <span>GEMSNav · AAAI 2027</span>
+    <a href="#top">Back to top ↑</a>
   </footer>
-
-  <dialog class="preview-dialog" aria-labelledby="preview-title">
-    <div class="preview-bar">
-      <h2 id="preview-title"></h2>
-      <form method="dialog"><button class="preview-close" type="submit" aria-label="Close preview" autofocus>×</button></form>
-    </div>
-    <img class="preview-image" alt="" hidden>
-    <video class="preview-video" controls playsinline preload="none" aria-labelledby="preview-title" hidden></video>
-    <p class="preview-fallback"><a id="preview-original" target="_blank" rel="noopener">Open original file ↗</a></p>
-  </dialog>
 </body>
 </html>
