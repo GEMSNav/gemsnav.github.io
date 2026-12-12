@@ -10,12 +10,12 @@ GEMSNav 官方项目主页，发布地址为 [gemsnav.github.io](https://gemsnav
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-`Paper/` 包含论文终稿和补充材料，`Video/` 包含三段演示原片。`assets/` 包含页面样式、脚本、论文插图、视频封面、第一视角短片和演示 ZIP。旧模板的 `static/` 由 `.gitignore` 排除。
+`Paper/` 中仅补充材料随网站发布，论文正文 PDF 由 `.gitignore` 排除。`Video/` 包含三段演示原片。`assets/` 包含页面样式、脚本、论文插图、视频封面、第一视角短片和演示 ZIP。旧模板的 `static/` 由 `.gitignore` 排除。
 
 ## 发布到 GitHub Pages
 
 1. 在 GitHub 的 `gemsnav` 用户或组织下创建或打开 `gemsnav.github.io` 仓库。
-2. 将 `index.html`、`.nojekyll`、`.gitignore`、`README.md`、`assets/`、`Paper/` 和 `Video/` 放到仓库的 `main` 分支根目录。网页手动上传时请一并提交 `.nojekyll`。
+2. 将 `index.html`、`.nojekyll`、`.gitignore`、`README.md`、`assets/`、`Video/` 和 `Paper/AAAI2027_SUP_GEMSNav.pdf` 放到仓库的 `main` 分支，保留目录结构。
 3. 在仓库的 **Settings → Pages → Build and deployment** 下选择 **Deploy from a branch**，设置为 **main** 和 **/(root)** 后保存。
 4. Pages 部署完成后，从 **Settings → Pages** 访问网站。
 
